@@ -2,7 +2,8 @@
 
 # The Pitch
 
-You are a new team in the Lab.  You've got an empty namespace. 
+You are a new team in the Lab.<br>
+You've got an empty namespace.<br>
 How do you go from an empty namespace, to your app deployed along with all supporting services?
 
 
