@@ -1,4 +1,11 @@
 # _DRAFT_ 
+
+# The Pitch
+
+You are a new team in the Lab.  You've got an empty namespace. 
+How do you go from an empty namespace, to your app deployed along with all supporting services?
+
+
 * [Starting Point: A Basic App](https://github.com/dkelsey/os-sample-python/wiki/Starting-Point:-Basic-App-Setup)
 * [Transformation to Templates](https://github.com/dkelsey/os-sample-python/wiki/Transformation-to-Templates)
 * [using the `bcdk`: A Jenkins Pipline that is `PR` triggered](https://github.com/dkelsey/os-sample-python/wiki/Using-the-bcdk--A-Jenkins-Pipeline-That-is-PR-Triggered)
