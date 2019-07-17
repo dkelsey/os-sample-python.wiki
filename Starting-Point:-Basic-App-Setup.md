@@ -191,6 +191,8 @@ curl os-sample-python-devops-demo-dev.192.168.64.4.nip.io
 Hello Bubba!
 ```
 
+`git tag v1.0.1`
+
 ### Setup of `smee`
 
 Because i'm using `minishift` webhooks would not work without `smee` and some additional configuration.
