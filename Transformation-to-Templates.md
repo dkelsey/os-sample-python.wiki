@@ -2,20 +2,29 @@
 
 In [Starting Point: A Basic App](https://github.com/dkelsey/os-sample-python/wiki/Starting-Point:-Basic-App-Setup), you build your basic app in OpenShift.  You did this using the `oc new-build` with Source-To-Image `S2I`.  You may have also used the console to make some other changes.  The broader objective here is we are building Cloud Natives Apps.  Here I'll focus on "configuration as code"--the entire configuration is managed in code;  Well, with declarative YAML.  In OpenShift configuration is declared in YAML files.  Every _thing_ in your app can be described in a YAML file.
 
-Here we will:
+#### Here we will:
 * Go trough the process of taking your app running in OpenShift and transform it's configuration to a YAML manifest that can be applied repeatedly.  
 * We will next have you convert your manifest into a template. You will use this template to recreate your entire application, everything, with a single command. With your template you will be able to easily pass variable when you `process` your template.  This allows you to vary any part of your deployment.
+
+#### Overview
+
+> A template describes a set of objects that can be parameterized and processed to produce a list of objects for creation by OpenShift Container Platform. A template can be processed to create anything you have permission to create within a project, for example services, build configurations, and deployment configurations. A template may also define a set of labels to apply to every object defined in the template.
+
+~ [OpenShift Templates](https://docs.openshift.com/container-platform/3.11/dev_guide/templates.html)
 
 # Create a re-usable manifest for your application
 ### Export components into a `yaml` file
 This process exports the declarative configuration of your complete application.
 
+_We'll add your manifest to an `openshift` folder._
 ```bash
+mkdir openshift
+cd openshift
 oc -n myproject \
     get all \
     -l app=demo-app \
     --export \
-    -o yaml > myApp.yaml
+    -o yaml > demo-app.yaml
 ```
 _Note: `all` isn't always all, strictly.  There are times i've had to specify other objects like `configmap,route,secrets`_
 
@@ -24,7 +33,7 @@ Now that you have this, you should be able to delete your application with
 
 **Delete your app**
 ```bash
-oc delete all -l app=os-sample-python
+oc delete all -l app=demo-app
 pod "demo-app-1-6hgrb" deleted
 replicationcontroller "demo-app-1" deleted
 service "demo-app" deleted
@@ -37,7 +46,7 @@ route.route.openshift.io "demo-app" deleted
 
 **Recreate it**
 ```bash
-oc apply -f myApp.yaml
+oc apply -f demo-app.yaml
 service/demo-app created
 deploymentconfig.apps.openshift.io/demo-app created
 buildconfig.build.openshift.io/demo-app created
@@ -49,7 +58,7 @@ Error from server (Forbidden): replicationcontrollers "demo-app-1" is forbidden:
 ```
 As you see there will be errors.<br>
 There are some object that should be removed from the manifest.<br>
-* Delete the `Pod` and `RerplicationController` and `Build` (not the `BuildConfig`)<br>
+* Delete the `Pod` and `ReplicationController` and `Build` (not the `BuildConfig`)<br>
 
 ```bash
 oc apply -f myApp.yaml
@@ -72,7 +81,7 @@ route.route.openshift.io "demo-app" deleted
 ```
 
 ```bash
-oc apply -f myApp.yaml
+oc apply -f demo-app.yaml
 service/demo-app created
 deploymentconfig.apps.openshift.io/demo-app created
 buildconfig.build.openshift.io/demo-app created
@@ -80,9 +89,9 @@ imagestream.image.openshift.io/demo-app created
 route.route.openshift.io/demo-app created
 ```
 
-Re-apply again:
+##### Re-apply again:
 ```bash
-oc apply -f myApp.yaml
+oc apply -f demo-app.yaml
 build.build.openshift.io/demo-app-1 created
 Error from server (Invalid): Service "demo-app" is invalid: metadata.uid: Invalid value: "1bad74a5-9e83-11e9-85ef-b652f53a8e6e": field is immutable
 Error from server (Conflict): Operation cannot be fulfilled on deploymentconfigs.apps.openshift.io "demo-app": the object has been modified; please apply your changes to the latest version and try again
@@ -91,9 +100,9 @@ Error from server (Conflict): Operation cannot be fulfilled on imagestreams.imag
 Error from server (Conflict): Operation cannot be fulfilled on routes.route.openshift.io "demo-app": the object has been modified; please apply your changes to the latest version and try again
 ```
 
-More to delete.
+##### More to delete.
 
-_The process here is to to run `oc apply -f myApp.yaml` repeatedly and review the output removing things that generate issues;
+_The process here is to to run `oc apply -f demo-app.yaml` repeatedly and review the output removing things that generate issues;
 You'll find there's still too much "specific" detail in the manifest._
 
 Edit the manifest to make it more "generic"<br>
@@ -121,20 +130,23 @@ build.build.openshift.io "demo-app-1" deleted
 imagestream.image.openshift.io "demo-app" deleted
 route.route.openshift.io "demo-app" deleted
 
-oc apply -f myApp.yaml
+oc apply -f demo-app.yaml
 service/demo-app created
 deploymentconfig.apps.openshift.io/demo-app created
 buildconfig.build.openshift.io/demo-app created
 imagestream.image.openshift.io/demo-app created
 route.route.openshift.io/demo-app created
 
-oc apply -f myApp.yaml
+oc apply -f demo-app.yaml
 service/demo-app created
 deploymentconfig.apps.openshift.io/demo-app created
 buildconfig.build.openshift.io/demo-app created
 imagestream.image.openshift.io/demo-app created
 route.route.openshift.io/demo-app created
 ```
+
+#### We have successfully created a generic manifest of your app.
+`git tag v2.0.0`
 
 # Create a template from your manifest
 Here's where the real work is:  convert this manifest to a template.

@@ -155,7 +155,7 @@ _Note: Your URL will be different than mine.  FYI: i'm working in my local minis
 
 `git tag v1.0.0`
 
-## Setup web hooks so that a commit striggers a build.
+## Setup web hooks so that a commit triggers a build.
 
 _Note: I had to setup https://github.com/probot/smee-client in order to get webhooks to work in minishift._
 
@@ -193,6 +193,8 @@ Hello Bubba!
 
 `git tag v1.0.1`
 
+----
+# Extras
 ### Setup of `smee`
 
 Because i'm using `minishift` webhooks would not work without `smee` and some additional configuration.
