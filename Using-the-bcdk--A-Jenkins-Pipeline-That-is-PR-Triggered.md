@@ -40,8 +40,9 @@ The overview how you will use the `bcdk`
 i'll explain what these are and what they mean.
 
 ## `bcdk` commands
+
 | Command | Description |
-|: ------- :| -- |
+| ------- | -- |
 | `yo bcdk:jenkins` | **Scaffolds the setup of Jenkins** <ul> <li> It configure your supported _logical_ environments (`build`, `dev`, `test`, `prod`) for your management of Jenkins </li> <li> You can decide which _namespace/project_ will host the supported environments. </li> <li> it will setup a Jenkinsfile/BuildConfig (_**Verify this**_) that builds the image (`ImageStream`) or Jenkins that is composed of all necessary components as required by (your) jenkins and will _install_ the `Jenkinsfile` for jenkins to build—_important to really understand this_ </li> </ul><br> (_note: In the past, the "default" jenkins provided by RedHat was laging behing trunk — by building our own custom image we can select the revision of Jenkins we wish_) |
 | `yo bcdk:pipeline` | **Scaffolds a pipeline for a component of your project** <ul> <li> It configures your supported logical environments (build, dev, test, prod) for the management/delivery of you application (or a _module_ in your applicate) </li> <li> You can decide which _namespace/project_ will host the supported environments. (?) </li> <li> It _scafolds_ (?) as starter `Jenkinsfile` that performs basic build deploy to dev, test, prod of your application! </li> </ul> |
 | `yo bcdk:jenkins-job` | **Scaffolds a job for your pipeline** <ul> <li> You need a Job in your jenkins to run the pipelines you define. </li> <li> I've only defined a single job to run a single pipeline…. q/ If I did have say, 2 pipelines? whould I need 1 Jobs? </li> </ul> |
