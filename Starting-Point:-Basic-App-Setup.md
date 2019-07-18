@@ -2,11 +2,13 @@
 
 ### Prerequisites
 * Basic context knowledge (`python`, `wsgi`, `bash`, `OpenShift`, `oc`)
-* You have a project/namespace in OpenShift, and you are logged in with an account that has `Editor` privs. (`devops-demo-tools`, `…dev`, `test`, `prod`).
+* You have a project/namespace to work in and you have editor privs.
+  You'll need a namespace in either:
+    * [OpenShift Pathfinder](https://console.pathfinder.gov.bc.ca:8443/console/catalog),
+    * https://learn.openshift.com, or
+    * You've setup your own OpenShift environment locally with `minishift` (see [Setup Red Hat Container Development Kit](https://github.com/BCDevOps/platform-services/blob/cvarjao-cdk-minishift/wiki/minishift.md)) or `oc cluster up`.
 
-_**Note:** You can use `minishfit` locally to set up a local OpenShift environment.  <br>
-See: [Setup Red hat Container Development Kit (for MacOS)](https://github.com/BCDevOps/platform-services/blob/cvarjao-cdk-minishift/wiki/minishift.md). It does include instructions for setup on MS Windows_
-
+----
 ## Fork the starting point repository
 
 I used [OpenShiftDemos/os-sample-python](https://github.com/OpenShiftDemos/os-sample-python) as a starting point.<br>

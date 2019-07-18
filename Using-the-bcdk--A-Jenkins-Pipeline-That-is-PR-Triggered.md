@@ -16,48 +16,53 @@
 
 ----
 ## concepts to keep in mind
-* everything that runs in our namespace can (_should_) have a ci/cd pipeline: `dev`, `test`, `prod`
+* Everything that runs in our namespace can (_should_) have a ci/cd pipeline: `dev`, `test`, `prod`
+* This is not only applicable to the system we are developing but it is applicable to the supporting systems we use in our environment:
+  * our deployment of jenkins,
+  * our sonarqube,
+  * our DataBase
 
-* this is not only applicable to the system we are developing but it is applicable to the supporting systems we use in our environment:
-  our deployment of jenkins,
-  our sonarqube,
-  our db
+## The `bcdk` - What is it?
 
-## The `bcdk` - what is it?
+* A node package.
+* A command line tool that scaffolds a set of configurations.
+* When you run it, it prompts you for input.
+* It will generate files, folder, configurations and scripts which you will add to your repo.
+* It automates the processes for:
+  * Setting up Jenkins in your namespace,
+  * Setting up the jenkins pipeline(s) for components of your project, and
+  * Setting the jobs that will run the pipelines.
 
-* a command line tool that scaffolds a set of configurations.
-* a node package.
-* when you execute it, it prompts you for input.
-* it will generate files, folder, configurations and scripts which you will add to your repo.
-* it automates the process of setting up jenkins in your namespace, the jenkins pipeline(s) for componenets of your project, and the jobs that will run the pipelines.
-
-The overview how you will use the `bcdk`
-* In your project folder, you will run a series of `bcdk` command.  
+### How do you use the `bcdk`?
+* In your project folder, you will run a series of `bcdk` commands-(see [Step by Step Example](#step-by-step-example)).
 * Each command will prompt you for some information.
-* When the command has completed it will have generated configuration and scripts for you.
-* You will then execute commands to trigger the build, in your namespace, of the imagestream for Jenkins, and you will run commands to deploy it.
+* When each command completes it will have generated configuration and scripts for you.
+* You will then execute commands to trigger an build of the image for Jenkins in your namespace, then you will run commands to deploy it.
+* You will also add the generated configurations to your project's git repository.
 
-i'll explain what these are and what they mean.
+There's more to understand.  I'll explain what these are and what they mean.
 
 ## `bcdk` commands
 
 | Command | Description |
 | ------- | -- |
-| `yo bcdk:jenkins` | **Scaffolds the setup of Jenkins** <ul> <li> It configure your supported _logical_ environments (`build`, `dev`, `test`, `prod`) for your management of Jenkins </li> <li> You can decide which _namespace/project_ will host the supported environments. </li> <li> it will setup a Jenkinsfile/BuildConfig (_**Verify this**_) that builds the image (`ImageStream`) or Jenkins that is composed of all necessary components as required by (your) jenkins and will _install_ the `Jenkinsfile` for jenkins to build—_important to really understand this_ </li> </ul><br> (_note: In the past, the "default" jenkins provided by RedHat was laging behing trunk — by building our own custom image we can select the revision of Jenkins we wish_) |
-| `yo bcdk:pipeline` | **Scaffolds a pipeline for a component of your project** <ul> <li> It configures your supported logical environments (build, dev, test, prod) for the management/delivery of you application (or a _module_ in your applicate) </li> <li> You can decide which _namespace/project_ will host the supported environments. (?) </li> <li> It _scafolds_ (?) as starter `Jenkinsfile` that performs basic build deploy to dev, test, prod of your application! </li> </ul> |
+| `yo bcdk:jenkins` | **Scaffolds the setup of Jenkins** <ul> <li> It configures your supported _logical_ environments (`build`, `dev`, `test`, `prod`) for your management of Jenkins </li> <li> You can decide which _namespace/project_ will host the supported environments. </li> <li> It will setup a Jenkinsfile/BuildConfig (_**Verify this**_) that builds the image (`ImageStream`) for Jenkins that is composed of all necessary components as required by (your) jenkins and will _install_ the `Jenkinsfile` for jenkins to build—_important to really understand this_ </li> </ul><br> (_note: In the past, the "default" jenkins provided by RedHat was laging behing trunk — by building our own custom image we can select the revision of Jenkins we wish_) |
+| `yo bcdk:pipeline` | **Scaffolds a pipeline for a component of your project** <ul> <li> It configures your supported logical environments (build, dev, test, prod) for the management/delivery of your application (or a _module_ in your applicate) </li> <li> You can decide which _namespace/project_ will host the supported environments. (?) </li> <li> It _scafolds_ (?) a starter `Jenkinsfile` that performs a basic build and deploy to dev, test, prod of your application! </li> </ul> |
 | `yo bcdk:jenkins-job` | **Scaffolds a job for your pipeline** <ul> <li> You need a Job in your jenkins to run the pipelines you define. </li> <li> I've only defined a single job to run a single pipeline…. q/ If I did have say, 2 pipelines? whould I need 1 Jobs? </li> </ul> |
 
-**Understand:**
+### Our use of the word `module`
 
-  * `modules` => These can correspond to your application and can be broken up into distinct _modules_: say an API module in you project, vs a UI module in your project.  Clecio **suggested** that you don't want to do that.  that you would want a single module for your application and manage you pipeline through your `Jenkinsfile`
+* A `module` can correspond to componenst of your project: the API, the Front-end UI, the DB, Workers.
+* A `module` can correspond to components of your CI/CD such as: your sonarQube, components of your BDD stack.  
+* Roughly, a `module` corresponds to a distinct **_pipeline_** for a component of your project.
 
-  * `modules` These can also correspond to components of your CI/CD such as: your sonarQube, components of your BDD stack.  
+_Clecio **suggests** that you used a single module for your application and manage all components in your pipeline through your `Jenkinsfile`_
 
 # Step By Step Example
 
 ### Setup Jenkins using bcdk
 ```bash
-# be sure to be logged into the correct cluster, namespace with the right account.
+# be sure to be logged into the correct namespace with the right account.
 
 yo bcdk:jenkins
 You are authenticated in OpenShift as dkelsey
@@ -102,6 +107,18 @@ added 6 packages from 8 contributors and audited 6 packages in 1.08s
 found 0 vulnerabilities
 
 ```
+| Questions you will be prompted with| The answer I gave| Description |
+| -- | -- | -- |
+| `What is this module name?`|jenkins| See our note [Our use of the work `module`](#our-use-of-the-word-module).  `module` is synonymous with **pipeline**.  Think about it: you have an empty tools namespace. Here you are going to use the `bcdk` to scaffold the setup of Jenkins in your tools namespace. Module is also a name under which to collect all the relevant settings of the particular component, in this case Jenkins. |
+| What is this module version?|1.0.0| You could have different version of the same module. _I'm not clear on this (dk)_|
+| What environments are supported by your app? separated by space | build dev| The prompt will show "build dev test prod" <br>`build` and another environment are necessary.<br>These are abstractions of logical stages of a pipeline.  With `yo bcdk:jenkins` we are scaffolding up our Jenkins.  Following [Concepts to Keep in mind](#concepts-to-keep-in-mind) this is asking you will have have a dev, test, and prod version of your Jenkins.  The desired state is you have a PROD version of Jenkins running, which orchestrates CI/CD for your project.  Now you want to experiment with a new version of Jenkins or a new way of doing something, but you can't _break_ your production Jenkins as it it actively being used. Thus you can have another environment to test out changes to your Jenkins. |
+| What is the source code directory for this module?|.jenkins| `.jenkins` is provided for you.  This will be the source code directory for your Jenkins.  It will exist in your projects source code repository.   Folders and files prefixed with '.' (_dot_) are hidden.  The idea is that "project-supporting" components such as Jenkins, sonarQube, nexus are part of your project, but should be hidden; thus the `'.'`.  Another way to organized a folder structure so:![Tools Folder structure](https://github.com/dkelsey/os-sample-python/wiki/images/tools_folder_structure.png) |
+| What namespace/project name is used for 'build?'|ikpp1u-dev| Here you are identifying the OpenShift Namespace you want to use whihc will contain the imageStream for your Jewnkin Here you are identifying the OpenShift Namespace you want to use whihc will contain the imageStream for your Jewnkins.  You are fre to put thes in the namespace you wish but we suggest your tools namespace. |
+| What namespace/project name is used for 'dev?'|ikpp1u-dev| When I ran this I specified a `dev` environmenbt.  I only had a single namepace so I re-used it.  Again we are only setting up our Jenmins: everything relevant to Jenkins would go in the tools namespace.|
+| What is the GitHub organization where the repository is located?|dkelsey| Likely you will answer `bcgov`.  This was my own repo so I answered `dkelsey`.  Why do I need a repo?  We are defining a pipeline for jenkins, which is part of our project. _hint:_ A `Jenkinsffile` will be generated in this process.  That Jenkinsfile is the pipeline for your jenkins in your project. |
+| What is the repository's name?|os-sample-python| This is the repo where my configuration will be maintained. |
+| What is the Jenkinsfile path?|.jenkins/Jenkinsfile| This is a default prompt.  The `bcdk` will generate this `Jenkinsfile` for you|
+
 ### Scaffold a pipeline
 ```bash
   yo bcdk:pipeline
