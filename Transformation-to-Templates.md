@@ -146,7 +146,10 @@ route.route.openshift.io/demo-app created
 ```
 
 #### We have successfully created a generic manifest of your app.
-`git tag v2.0.0`
+
+| Tag | Comment |
+| -- | -- |
+| v2.0.0 |Extracted a manifest of the App and made it generic |
 
 # Create a template from your manifest
 Here's where the real work is:  convert this manifest to a template.
@@ -544,3 +547,7 @@ oc process grafana-template \
     -p NAMESPACE=[dev namespace] \
     | oc apply -f -
 ```
+
+| Tag | Comment |
+| -- | -- |
+| v2.0.1 |  Create an initial template from yaml manifest |

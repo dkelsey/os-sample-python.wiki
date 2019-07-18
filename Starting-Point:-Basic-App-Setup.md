@@ -153,7 +153,9 @@ _Note: Your URL will be different than mine.  FYI: i'm working in my local minis
 
 ## Congratulations! You have a basic running app in OpenShift (or minishift)
 
-`git tag v1.0.0`
+| tag | comment |
+| --- | ---- |
+|v1.0.0| Step 1.0 - get the app runing with new-app |
 
 ## Setup web hooks so that a commit triggers a build.
 
@@ -191,7 +193,9 @@ curl os-sample-python-devops-demo-dev.192.168.64.4.nip.io
 Hello Bubba!
 ```
 
-`git tag v1.0.1`
+| tag | comment |
+| --- | ---- |
+|v1.0.1| Get webhook working with push |
 
 ----
 # Extras
