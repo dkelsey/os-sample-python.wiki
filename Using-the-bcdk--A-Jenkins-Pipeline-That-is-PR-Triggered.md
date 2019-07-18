@@ -1,92 +1,56 @@
-# DRAFT
+# draft
 
-| TOC|
+| toc|
 |---|
 |[Concepts to keep in mind]()|
-|[The bcdk](#the-bcdk)|
-|[ - Configuring Jenkins with `yo bcdk:jenkins`](#configuring-jenkins-with-yo-bcdk-jenkins)|
-|[ - Configuring a pipeline with `yo bcdk:pipeline`](#configuring-a-pipeline-with-yo-bcdk-pipeline)|
-|[ - Create a Jenkins job with `yo bcdk:jenkins-job`](#create-jenkins-a-job-with-yo-bcdk-jenkins-job)|
-|[Sequence of steps to successfully get all this running](#sequence-of-steps-to-get-all-this-running)|
-|[Step By Step Example](#step-by-step-example)|
-|[ - Setup Jenkins using bcdk](#setup-jenkins-using-bcdk)|
-|[ - Scaffold a pipeline](#scaffold-a-pipeline)]
-|[ - Scaffold a Jenkins Job for that pipeline](#scaffold-a-jenkins-job-for-that-pipeline)]
-|[ - Add the generated resources to your repo](#add-the-generated-resoruces-to-your-repo)]
-|[ - Build Jenkins](#build-jenkins)]
-|[ - Deploy Jenkins](#deploy-jenkins)]
-|[ - Modify the pipeline for the app](#modify-the-pipeline-for-the-app)]
+|[The `bcdk` - what is it?](#the-bcdk--what-is-it-)|
+|[`bcdk` commands](#bcdk-commands)|
+|[Step by step example](#step-by-step-example)|
+|[ - setup jenkins using bcdk](#setup-jenkins-using-bcdk)|
+|[ - scaffold a pipeline](#scaffold-a-pipeline)|
+|[ - scaffold a jenkins job for that pipeline](#scaffold-a-jenkins-job-for-that-pipeline)|
+|[ - add the generated resources to your repo](#add-the-generated-resoruces-to-your-repo)|
+|[ - build jenkins](#build-jenkins)|
+|[ - deploy jenkins](#deploy-jenkins)|
+|[ - modify the pipeline for the app](#modify-the-pipeline-for-the-app)|
 
 ----
-## Concepts to keep in mind
-* Everything that runs in our namespace can (_should_) have a CI/CD pipeline: `Dev`, `Test`, `Prod`
+## concepts to keep in mind
+* everything that runs in our namespace can (_should_) have a ci/cd pipeline: `dev`, `test`, `prod`
 
-* This is not only applicable to the system we are developing but it is applicable to the supporting systems we use in our environment:
-  our deployment of Jenkins,
-  our SonarQube,
-  our DB
+* this is not only applicable to the system we are developing but it is applicable to the supporting systems we use in our environment:
+  our deployment of jenkins,
+  our sonarqube,
+  our db
 
-## The `bcdk`
+## The `bcdk` - what is it?
 
-Running the `yo bcdk:*` commands,
-You will be prompted for input. When finished the `bcdk` will generate some files for you.
-I'll explain what these are and what they mean.
+* a command line tool that scaffolds a set of configurations.
+* a node package.
+* when you execute it, it prompts you for input.
+* it will generate files, folder, configurations and scripts which you will add to your repo.
+* it automates the process of setting up jenkins in your namespace, the jenkins pipeline(s) for componenets of your project, and the jobs that will run the pipelines.
 
+The overview how you will use the `bcdk`
+* In your project folder, you will run a series of `bcdk` command.  
+* Each command will prompt you for some information.
+* When the command has completed it will have generated configuration and scripts for you.
+* You will then execute commands to trigger the build, in your namespace, of the imagestream for Jenkins, and you will run commands to deploy it.
 
+i'll explain what these are and what they mean.
 
-#### Configuring Jenkins with `yo bcdk:jenkins`
-
-_What does this do?_
-
-  * it configure your supported _logical_ environments (`build`, `dev`, `test`, `prod`) for your management of Jenkins
-  * You can decide which _namespace/project_ will host the supported environments.
-  * it will setup a Jenkinsfile/BuildConfig (_**Verify this**_) that builds the image (`ImageStream`) or Jenkins that is composed of all necessary components as required by (your) jenkins and will _install_ the `Jenkinsfile` for jenkins to build—_important to really understand this_
-
-  (_note: In the past, the "default" jenkins provided by RedHat was laging behing trunk — by building our own custom image we can select the revision of Jenkins we wish_)
-
-#### Configuring a pipeline with `yo bcdk:pipeline`
-
-_what does it do?_
-
-  * it configures your supported logical environments (build, dev, test, prod) for the management/delivery of you application (or a _module_ in your applicate)
-  * You can decide which _namespace/project_ will host the supported environments. (?)
-  * It _scafolds_ (?) as starter `Jenkinsfile` that performs basic build deploy to dev, test, prod of your application!
+## `bcdk` commands
+| Command | Description |
+|: ------- :| -- |
+| `yo bcdk:jenkins` | **Scaffolds the setup of Jenkins** <ul> <li> It configure your supported _logical_ environments (`build`, `dev`, `test`, `prod`) for your management of Jenkins </li> <li> You can decide which _namespace/project_ will host the supported environments. </li> <li> it will setup a Jenkinsfile/BuildConfig (_**Verify this**_) that builds the image (`ImageStream`) or Jenkins that is composed of all necessary components as required by (your) jenkins and will _install_ the `Jenkinsfile` for jenkins to build—_important to really understand this_ </li> </ul><br> (_note: In the past, the "default" jenkins provided by RedHat was laging behing trunk — by building our own custom image we can select the revision of Jenkins we wish_) |
+| `yo bcdk:pipeline` | **Scaffolds a pipeline for a component of your project** <ul> <li> It configures your supported logical environments (build, dev, test, prod) for the management/delivery of you application (or a _module_ in your applicate) </li> <li> You can decide which _namespace/project_ will host the supported environments. (?) </li> <li> It _scafolds_ (?) as starter `Jenkinsfile` that performs basic build deploy to dev, test, prod of your application! </li> </ul> |
+| `yo bcdk:jenkins-job` | **Scaffolds a job for your pipeline** <ul> <li> You need a Job in your jenkins to run the pipelines you define. </li> <li> I've only defined a single job to run a single pipeline…. q/ If I did have say, 2 pipelines? whould I need 1 Jobs? </li> </ul> |
 
 **Understand:**
 
   * `modules` => These can correspond to your application and can be broken up into distinct _modules_: say an API module in you project, vs a UI module in your project.  Clecio **suggested** that you don't want to do that.  that you would want a single module for your application and manage you pipeline through your `Jenkinsfile`
 
   * `modules` These can also correspond to components of your CI/CD such as: your sonarQube, components of your BDD stack.  
-
-#### Create a Jenkins Job with `yo bcdk:jenkins-job`
-
-_What does it do?_
-
-  * You need a Job in your jenkins to run the pipelines you define.
-  * I've only defined a single job to run a single pipeline…. q/ If I did have say, 2 pipelines? whould I need 1 Jobs?
-
-### Sequence of steps to successfully get all this running.
-
-  runs the bcdk things.
-
-  `git add/commit/push`
-
-  `npm run build`
-
-  ```bash
-  ( cd "$(git rev-parse --show-toplevel)/.jenkins/.pipeline" && npm run build -- --pr=0 --dev-mode=true )
-  ```
-
-  `npm run deploy`
-
-  ```bash
-  ( cd "$(git rev-parse --show-toplevel)/.jenkins/.pipeline" && \
-     DEBUG=* npm run deploy -- --pr=0 --env=dev )
-  ```
-
-  * check your webhooks in github.
-  * check you entered your github password/token correctly
-  * Create a PR in your code repo and watch.
 
 # Step By Step Example
 
@@ -326,3 +290,7 @@ _attempted to get sonarqube integrated with the pipeline.  standing up sonarqube
 * I rebuilt and deployed jenkins - after adding the new module/job.
 * the new version accepted a new PR however it re-built itself rather than the pipeline for `os-sample-python`
 * I used the _cleanup_ stuff, though it did not delete the `ImageStreams`.  I did that and rebuid Jenkins from a good PR, and deployed it.  I was able to get it going, _the way I expect_ easily enough again.
+
+  * check your webhooks in github.
+  * check you entered your github password/token correctly
+  * Create a PR in your code repo and watch.
