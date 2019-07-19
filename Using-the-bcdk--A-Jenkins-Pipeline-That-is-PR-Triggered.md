@@ -2,8 +2,8 @@
 
 | toc|
 |---|
-|[Concepts to keep in mind]()|
-|[The `bcdk` - what is it?](#the-bcdk--what-is-it-)|
+|[Concepts to keep in mind](#concepts-to-keep-in-mind)|
+|[The `bcdk` - what is it?](#the-bcdk-what-is-it)|
 |[`bcdk` commands](#bcdk-commands)|
 |[Step by step example](#step-by-step-example)|
 |[ - setup jenkins using bcdk](#setup-jenkins-using-bcdk)|
@@ -13,6 +13,7 @@
 |[ - build jenkins](#build-jenkins)|
 |[ - deploy jenkins](#deploy-jenkins)|
 |[ - modify the pipeline for the app](#modify-the-pipeline-for-the-app)|
+|[Congratulations!](#congratulations)|
 
 ----
 ## concepts to keep in mind
@@ -342,3 +343,9 @@ _attempted to get sonarqube integrated with the pipeline.  standing up sonarqube
   * check your webhooks in github.
   * check you entered your github password/token correctly
   * Create a PR in your code repo and watch.
+
+# Congratulations.
+
+You now have a build pipeline, running in Jenkins in your tools namespace, for your project, that is triggered by PRs.
+This is intended as a guide that explores the components, tasks, and configurations that together create an orchestrated Continuous Delivery (CD) Pipeline.
+It is intended as a starting point. 
