@@ -51,6 +51,8 @@ There's more to understand.  I'll explain what these are and what they mean.
 | `yo bcdk:jenkins` | **Scaffolds the setup of Jenkins** <ul> <li> It configures your supported _logical_ environments (`build`, `dev`, `test`, `prod`) for your management of Jenkins </li> <li> You can decide which _namespace/project_ will host the supported environments. </li> <li> It will setup a Jenkinsfile/BuildConfig (_**Verify this**_) that builds the image (`ImageStream`) for Jenkins that is composed of all necessary components as required by (your) jenkins and will _install_ the `Jenkinsfile` for jenkins to build—_important to really understand this_ </li> </ul><br> (_note: In the past, the "default" jenkins provided by RedHat was laging behing trunk — by building our own custom image we can select the revision of Jenkins we wish_) |
 | `yo bcdk:pipeline` | **Scaffolds a pipeline for a component of your project** <ul> <li> It configures your supported logical environments (build, dev, test, prod) for the management/delivery of your application (or a _module_ in your applicate) </li> <li> You can decide which _namespace/project_ will host the supported environments. (?) </li> <li> It _scafolds_ (?) a starter `Jenkinsfile` that performs a basic build and deploy to dev, test, prod of your application! </li> </ul> |
 | `yo bcdk:jenkins-job` | **Scaffolds a job for your pipeline** <ul> <li> You need a Job in your jenkins to run the pipelines you define. </li> <li> I've only defined a single job to run a single pipeline…. q/ If I did have say, 2 pipelines? whould I need 1 Jobs? </li> </ul> |
+| `yo bcdk:jenkins-overwrites |TODO|
+| `yo bcdk:python-hello|TODO|
 
 ### Our use of the word `module`
 
@@ -111,15 +113,23 @@ found 0 vulnerabilities
 ```
 | Questions you will be prompted with| The answer I gave| Description |
 | -- | -- | -- |
-| `What is this module name?`|jenkins| See our note [Our use of the work `module`](#our-use-of-the-word-module).  `module` is synonymous with **pipeline**.  Think about it: you have an empty tools namespace. Here you are going to use the `bcdk` to scaffold the setup of Jenkins in your tools namespace. Module is also a name under which to collect all the relevant settings of the particular component, in this case Jenkins. |
-| `What is this module version?`|1.0.0| You could have different version of the same module. _I'm not clear on this (dk)_|
-| `What environments are supported by your app? separated by space `| build dev| **Important to understand**<br>The prompt will show "build dev test prod" <br>`build` and another environment are necessary.<br>These are abstractions of logical stages of a pipeline.  With `yo bcdk:jenkins` we are scaffolding up our Jenkins.  Following [Concepts to Keep in mind](#concepts-to-keep-in-mind) this is asking you will have a dev, test, and prod version of your Jenkins.  Colsider you have a PROD version of Jenkins running, which orchestrates CI/CD for your project.  Now you want to experiment with a new version of Jenkins, or a plugin update, or a new way of doing something, but you can't _break_ your production Jenkins as it it actively being used. Thus you can have another environment to test out changes to your Jenkins. |
+|`What is this module name?`|jenkins| See our note [Our use of the work `module`](#our-use-of-the-word-module).  `module` is synonymous with **pipeline**.  Think about it: you have an empty tools namespace. Here you are going to use the `bcdk` to scaffold the setup of Jenkins in your tools namespace. Module is also a name under which to collect all the relevant settings of the particular component, in this case Jenkins. |
+|`What is this module version?`|1.0.0| You could have different version of the same module. _I'm not clear on this (dk)_|
+|`What environments are supported by your app? separated by space `| build dev| **Important to understand**<br>The prompt will show "build dev test prod" <br>`build` and another environment are necessary.<br>These are abstractions of logical stages of a pipeline.  With `yo bcdk:jenkins` we are scaffolding up our Jenkins.  Following [Concepts to Keep in mind](#concepts-to-keep-in-mind) this is asking you will have a dev, test, and prod version of your Jenkins.  Colsider you have a PROD version of Jenkins running, which orchestrates CI/CD for your project.  Now you want to experiment with a new version of Jenkins, or a plugin update, or a new way of doing something, but you can't _break_ your production Jenkins as it it actively being used. Thus you can have another environment to test out changes to your Jenkins. |
 |`What is the source code directory for this module?`|.jenkins| The value `.jenkins` is a default provided for you.  This will be the _source code_  directory for your Jenkins. It is the folder that collects/organizes the _code_ for your instance of Jenkins.  It will exist along side your projects' source code in your project repository.  What is the signifigance of the '.' prefix? Folders and files prefixed with '.' (_dot_) are hidden.  The idea is "project-supporting" components such as Jenkins, sonarQube, nexus are part of your project, but should be hidden; thus the `'.'`.  Another way to organized a folder structure is:<br>![Tools Folder structure](https://github.com/dkelsey/os-sample-python/wiki/images/tools_folder_structure.png) |
 |`What namespace/project name is used for 'build?'`|ikpp1u-dev| Here you are identifying the OpenShift Namespace you want to use which will contain the imageStream for your Jenkins.  You are free to put this in any namespace you wish but we suggest your tools namespace. |
 |`What namespace/project name is used for 'dev?'`|ikpp1u-dev| When I ran this I specified a `dev` environment.  I only had a single namepace,  so I re-used it.  Again we are only setting up our Jenkins: everything relevant to Jenkins would go in the tools namespace.|
 |`What is the GitHub organization where the repository is located?`|dkelsey| Likely you will answer `bcgov`.  This was my own repo so I answered `dkelsey`.  Why do I need a repo?  We are defining a pipeline for jenkins, which is part of our project. _hint:_ A `Jenkinsfile` will be generated in this process.  That Jenkinsfile is the pipeline for your jenkins in your project. In the end, you will have a running jenkins which will be configured to respond to Github Webhooks from this repository.  These webhooks will trigger a build of a new image for jenkins|
 |`What is the repository's name?`|os-sample-python`| This is the repo where my configuration will be maintained. |
 |`What is the Jenkinsfile path?`|.jenkins/Jenkinsfile| This is a default prompt.  The `bcdk` will generate this `Jenkinsfile` for you|
+
+* At this point you have everthing necessary to build an imageStream for Jenkins in your tools namespace.  
+* You can build the image stream and deploy a `dev`, `test` or `prod` version.
+* You do not need to commit the generated files to your repo and push them to github; you can build and deploy right now.
+
+_TODO: show how to do this here_
+deploying will add github hooks no?
+Now any change in the repo will trigger a new image build and deployment.
 
 ### Scaffold a pipeline
 ```bash
@@ -144,6 +154,16 @@ found 0 vulnerabilities
      create .pipeline/package.json
    conflict Jenkinsfile
 ```
+| Questions you will be prompted with| The answer I gave| Description |
+| -- | -- | -- |
+|`What is this module id/key?`| os-sample-python| |
+|`What is this module name?`| os-sample-python| |
+|`What is this module version?`| 1.0.0| |
+|`What environments are supported by your app? separated by space`| build dev| |
+|`What is the source code directory for this module?`| .| |
+|`What namespace/project name is used for 'build?'`| ikpp1u-dev| |
+|`What namespace/project name is used for 'dev?'`| ikpp1u-dev| |
+
 ### Scaffold a jenkins job for that pipeline
 ```bash
   yo bcdk:jenkins-job
@@ -155,6 +175,14 @@ found 0 vulnerabilities
   Writing 'jenkins-job' files.
      create .jenkins/docker/contrib/jenkins/configuration/jobs/os-sample-python/config.xml
 ```
+
+| Questions you will be prompted with| The answer I gave| Description |
+| -- | -- | -- |
+|`Module name?`|.||
+|`Jenkins Job name?`|os-sample-python||
+|`What is the GitHub organization where the repository is located?`|dkelsey||
+|`What is the repository's name?`|os-sample-python||
+|`What is the Jenkinsfile path?`|Jenkinsfile||
 
 ### Add the generated resources to your repo
 `git add,commit` no need to push yet.
