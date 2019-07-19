@@ -3,7 +3,7 @@
 | toc|
 |---|
 |[Concepts to keep in mind](#concepts-to-keep-in-mind)|
-|[The `bcdk` - what is it?](#the-bcdk-what-is-it)|
+|[The `bcdk` - what is it?](#the-bcdk---what-is-it)|
 |[`bcdk` commands](#bcdk-commands)|
 |[Step by step example](#step-by-step-example)|
 |[ - setup jenkins using bcdk](#setup-jenkins-using-bcdk)|
