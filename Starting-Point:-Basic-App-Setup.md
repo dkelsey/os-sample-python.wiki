@@ -5,19 +5,19 @@ This is the first part of a three part overview of setting up a basic appliction
 
 |TOC|
 |--|
-|[Prerequisites](#prereqisites)|
+|[Prerequisites](#prerequisites)|
 |[Fork the starting point repository](#fork-the-starting-point-repository)|
 |[Clone locally](#clone-locally)|
 |[Launch a wsgi python app in OpenShift](#launch-a-wsgi-python-app-in-openshift)|
-|[Wait what? What just happened?](#wait-what--what-just-happened-)|
+|[Wait what? What just happened?](#wait-what-what-just-happened)|
 |[Notes](#notes)|
-|[Let's see what got created](#let-s-see-what-got-created)|
+|[Let's see what got created](#lets-see-what-got-created)|
 |[Assert the os-sample-python webapp works](#assert-the-os-sample-python-webapp-works)|
-|[Congratulations! You have a basic running app in OpenShift (or minishift)](#congratulations!-you-have-a-basic-running-app-in-OpenShift--or-minishift))|
-|[Setup web hooks so that a commit triggers a build.](#setup-web-hooks-so-that-a-commit-triggers-a-build.)|
+|[Congratulations! You have a basic running app in OpenShift (or minishift)](#congratulations-you-have-a-basic-running-app-in-openshift-or-minishift))|
+|[Setup web hooks so that a commit triggers a build.](#setup-web-hooks-so-that-a-commit-triggers-a-build)|
 |[Navigate to the code repository in GitHub](#navigate-to-the-code-repository-in-github)|
-|[Make a change in your clone, commit and push to your Github repo.](#make-a-change-in-your-clone--commit-and-push-to-your-Github-repo-)|
-|[This will trigger a build and deployment.](#this-will-trigger-a-build-and-deployment-)|
+|[Make a change in your clone, commit and push to your Github repo.](#make-a-change-in-your-clone-commit-and-push-to-your-github-repo)|
+|[This will trigger a build and deployment.](#this-will-trigger-a-build-and-deployment)|
 |[Congratulations](#congratulations)|
 |[Extras](#extras)|
 |[Setup of `smee`](#setup-of--smee-)|
@@ -223,7 +223,7 @@ Hello Bubba!
 | --- | ---- |
 |v1.0.1| Get webhook working with push |
 
-##### Contratulations
+## Congratulations
 
 You've got an app runing in OpenShift that get's redeployed when you push to it's Github repo.
 You should be more familiar with the objects in Openshift and how they can be configured.
