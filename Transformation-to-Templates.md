@@ -13,7 +13,7 @@ In [Starting Point: A Basic App](https://github.com/dkelsey/os-sample-python/wik
 |[ - Export components into a yaml file](#export-components-into-a-yaml-file)|
 |[ - Delete your app](#delete-your-app)|
 |[ - Recrate it](#recrate-it)|
-|[ - Re-apply again](#Re-apply again)|
+|[ - Re-apply again](#Re-apply-again)|
 |[ - More to delete](#more-to-delete)|
 |[ - We have successfully created a generic manifest of your app](#we-have-successfully-created-a-generic-manifest-of-your-app)|
 |[Create a template from your manifest](#create-a-template-from-your-manifest)|
