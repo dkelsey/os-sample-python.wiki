@@ -572,4 +572,4 @@ oc process grafana-template \
 You now have transformed your running app, in OpenShift into a reusable template.
 You can now easily create versions of your app changing what you want.
 
-Continue to the next part: [Using the `bcdk`: A Jenkins Pipeline That is PR Triggerred](#using-the-bcdk-a-jenkins-pipeline-that-is-pr-triggerred)
+Continue to the next part: [Using the `bcdk`: A Jenkins Pipeline That is PR Triggerred](https://github.com/dkelsey/os-sample-python/wiki/Using-the-bcdk--A-Jenkins-Pipeline-That-is-PR-Triggered)
