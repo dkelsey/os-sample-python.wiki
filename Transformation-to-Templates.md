@@ -6,6 +6,21 @@ In [Starting Point: A Basic App](https://github.com/dkelsey/os-sample-python/wik
 * Go trough the process of taking your app running in OpenShift and transform it's configuration to a YAML manifest that can be applied repeatedly.  
 * We will next have you convert your manifest into a template. You will use this template to recreate your entire application, everything, with a single command. With your template you will be able to easily pass variable when you `process` your template.  This allows you to vary any part of your deployment.
 
+| TOC |
+| --- |
+|[Overview](#overview)|
+|[Create a reusale manifest for your application](#Create-a-reusale-manifest-for-your-application)|
+|[ - Export components into a yaml file](#export-components-into-a-yaml-file)|
+|[ - Delete your app](#delete-your-app)|
+|[ - Recrate it](#recrate-it)|
+|[ - Re-apply again](#Re-apply again)|
+|[ - More to delete](#more-to-delete)|
+|[ - We have successfully created a generic manifest of your app](#we-have-successfully-created-a-generic-manifest-of-your-app)|
+|[Create a template from your manifest](#create-a-template-from-your-manifest)|
+|[ - Install the template](#install-the-template)|
+|[ - Deploy a version of Grafana with different service name ito validate functionality](#deploy-a-version-of-Grafana-with-different-service-name-ito-validate-functionality)|
+|[Congratulations](#congratulations)|
+
 #### Overview
 
 > A template describes a set of objects that can be parameterized and processed to produce a list of objects for creation by OpenShift Container Platform. A template can be processed to create anything you have permission to create within a project, for example services, build configurations, and deployment configurations. A template may also define a set of labels to apply to every object defined in the template.
@@ -551,3 +566,10 @@ oc process grafana-template \
 | Tag | Comment |
 | -- | -- |
 | v2.0.1 |  Create an initial template from yaml manifest |
+
+# Congratulations
+
+You now have transformed your running app, in OpenShift into a reusable template.
+You can now easily create versions of your app changing what you want.
+
+Continue to the next part: [Using the `bcdk`: A Jenkins Pipeline That is PR Triggerred](#using-the-bcdk-a-jenkins-pipeline-that-is-pr-triggerred)
