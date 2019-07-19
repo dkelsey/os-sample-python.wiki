@@ -16,15 +16,15 @@ This is the first part of a three part overview of setting up a basic appliction
 |[Congratulations! You have a basic running app in OpenShift (or minishift)](#congratulations-you-have-a-basic-running-app-in-openshift-or-minishift)|
 | ------------------------------------------------------------------------ |
 |[Setup web hooks so that a commit triggers a build.](#setup-web-hooks-so-that-a-commit-triggers-a-build)|
-|[Navigate to the code repository in GitHub](#navigate-to-the-code-repository-in-github)|
-|[Make a change in your clone, commit and push to your Github repo.](#make-a-change-in-your-clone-commit-and-push-to-your-github-repo)|
-|[This will trigger a build and deployment.](#this-will-trigger-a-build-and-deployment)|
+|[ - Navigate to the code repository in GitHub](#navigate-to-the-code-repository-in-github)|
+|[ - Make a change in your clone, commit and push to your Github repo.](#make-a-change-in-your-clone-commit-and-push-to-your-github-repo)|
+|[ - This will trigger a build and deployment.](#this-will-trigger-a-build-and-deployment)|
 |[Congratulations](#congratulations)|
 | ------------------------------------------------------------------------ |
 |[Extras](#extras)|
-|[Setup of `smee`](#setup-of--smee-)|
-|[Add a tunnel directly to the pod -- to route `smee` network traffic directly to the pod.](#add-a-tunnel-directly-to-the-pod----to-route--smee--network-traffic-directly-to-the-pod-)|
-|[use the above with `smee`:](#use-the-above-with--smee--)|
+|[Setup of `smee`](#setup-of-smee)|
+|[ - Add a tunnel directly to the pod -- to route `smee` network traffic directly to the pod.](#add-a-tunnel-directly-to-the-pod----to-route-smee-network-traffic-directly-to-the-pod)|
+|[ - Use the above with `smee`](#use-the-above-with-smee)|
 
 ### Prerequisites
 * Basic context knowledge (`python`, `wsgi`, `bash`, `OpenShift`, `oc`)
@@ -270,7 +270,7 @@ Forwarding from [::1]:8888 -> 8080
 Handling connection for 8888
 ```
 
-##### use the above with `smee`:
+##### Use the above with `smee`:
 ```
 NODE_TLS_REJECT_UNAUTHORIZED=0 smee -u \
   https://smee.io/F0r7leEl73KndWMa \
