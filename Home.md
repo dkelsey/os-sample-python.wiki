@@ -1,4 +1,4 @@
-# _DRAFT_ 
+# _DRAFT_
 
 
 ## How do you go from an empty namespace, to your app deployed along with all supporting services?
@@ -8,7 +8,7 @@
 # Baby Steps
 
 ----
-Here I will outline a hypothetical journey of a team that starts from nothing, a team who is new to the Lab, new to OpenShift, DevOps etc.  Maybe the team doesn't yet understand what Jenkins is… or what Cloud Native Apps are.
+Here I will take you through a journey that starts with an empty namespace and concludes with an application deployed in OpenShift with a supporting Jenkins server that initiates builds from GitHub Pull Requests. My intention is that this helps you to understand OpenShift, the different kinds of Objects that can be managed through Yaml files, "where to start", and what a DevOps person is responsible on your team.
 
 
 ### Things you will learn:

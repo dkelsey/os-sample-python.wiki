@@ -1,12 +1,12 @@
 # DRAFT
 
-Here we will step through the process of setting up a simple python/flask app in an empthy OpenShift Namespace.
-This is the first part of a three part overview of setting up a basic appliction.
+This is the first part of a three part overview of setting up a basic application. Here we will step through the process of setting up a simple python/flask app in an empty OpenShift Namespace.
 
 |TOC|
 |--|
 |[Prerequisites](#prerequisites)|
 |[Fork the starting point repository](#fork-the-starting-point-repository)|
+|[Get A Python S2I hello-world app running in OpenShift](#get-a-python-s2i-hello-wold-app-running-in-openshift)|
 |[Clone locally](#clone-locally)|
 |[Launch a wsgi python app in OpenShift](#launch-a-wsgi-python-app-in-openshift)|
 |[ - Wait what? What just happened?](#wait-what-what-just-happened)|
@@ -27,7 +27,7 @@ This is the first part of a three part overview of setting up a basic appliction
 |[ - Use the above with `smee`](#use-the-above-with-smee)|
 
 ### Prerequisites
-* Basic context knowledge (`python`, `wsgi`, `bash`, `OpenShift`, `oc`)
+* Basic knowledge of `python`, `wsgi`, `bash`, `OpenShift`, `oc`
 * You have a project/namespace to work in and you have editor privs.
   You'll need a namespace in either:
     * [OpenShift Pathfinder](https://console.pathfinder.gov.bc.ca:8443/console/catalog),
@@ -35,6 +35,7 @@ This is the first part of a three part overview of setting up a basic appliction
     * You've setup your own OpenShift environment locally with `minishift` (see [Setup Red Hat Container Development Kit](https://github.com/BCDevOps/platform-services/blob/cvarjao-cdk-minishift/wiki/minishift.md)) or `oc cluster up`.
 
 ----
+# Get a python S2I hello world app running in openshift
 ## Fork the starting point repository
 
 I used [OpenShiftDemos/os-sample-python](https://github.com/OpenShiftDemos/os-sample-python) as a starting point.<br>
@@ -230,7 +231,7 @@ Hello Bubba!
 You've got an app runing in OpenShift that get's redeployed when you push to it's Github repo.
 You should be more familiar with the objects in Openshift and how they can be configured.
 
-This is just the start.  continue on to the next part: [Transformation to Templates](https://github.com/dkelsey/os-sample-python/wiki/Transformation-to-Templates)
+This is just the start.<br> Continue to the next part: [Transformation to Templates](https://github.com/dkelsey/os-sample-python/wiki/Transformation-to-Templates)
 
 ----
 # Extras
