@@ -48,7 +48,7 @@
 * In your project folder, you will run a series of `bcdk` commands-(see [Step by Step Example](#step-by-step-example)).
 * Each command will prompt you for some information.
 * When each command completes it will have generated configuration and scripts for you.
-* You will then execute commands to trigger an build of the image for Jenkins in your namespace, then you will run commands to deploy it.
+* You will then execute commands to trigger a build of the image for Jenkins in your namespace; then you will run commands to deploy it.
 * You will also add the generated configurations to your project's git repository.
 
 There's more to understand.  I'll explain what these are and what they mean.
