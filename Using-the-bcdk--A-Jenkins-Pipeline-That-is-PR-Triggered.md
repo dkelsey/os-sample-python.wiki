@@ -29,7 +29,7 @@
 ## Prerequisites
 
 * You have a github account and a repository.
-* For this, you'll need to setup an access token.  This is for "kicking the tires" and not the same setup to use for a team project. See [Creating a personal access token for the command line](https://help.github.com/en/articles/creating-a-personal-access-token-for-the-command-line).
+* For this (your github repo), you'll need to setup an access token.  This is for "kicking the tires" and not the same setup to use for a team project. See [Creating a personal access token for the command line](https://help.github.com/en/articles/creating-a-personal-access-token-for-the-command-line).
 * You have a minimum of a `tools` namespace and another such as `prod` or `dev`.  
 * You need to be a developer in those namespaces.
 
