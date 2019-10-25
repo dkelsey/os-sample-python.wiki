@@ -33,14 +33,15 @@ This is the first part of a three part overview of setting up a basic applicatio
     * [OpenShift Pathfinder](https://console.pathfinder.gov.bc.ca:8443/console/catalog),
     * https://learn.openshift.com, or
     * You've setup your own OpenShift environment locally with `minishift` (see [Setup Red Hat Container Development Kit](https://github.com/BCDevOps/platform-services/blob/cvarjao-cdk-minishift/wiki/minishift.md)) or `oc cluster up`.
+* You have a GitHub repo containing your python/wsgi application - I've simply cloned [OpenShiftDemos/os-sample-python](https://github.com/OpenShiftDemos/os-sample-python)
 
 ----
 # Get a python S2I hello world app running in openshift
 ## Fork the starting point repository
 
 I used [OpenShiftDemos/os-sample-python](https://github.com/OpenShiftDemos/os-sample-python) as a starting point.<br>
-You may use any initial app you wish.  <br>
-My fork [dkelsey/os-sample-python](https://github.com/dkelsey/os-sample-python) will include everything already added.
+You may use any initial app you wish.<br>
+My fork [dkelsey/os-sample-python](https://github.com/dkelsey/os-sample-python) will include everything already added in this tutorial (I tagged the repo after completing the end of each section).
 
 Fork the repo.
 
